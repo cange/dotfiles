@@ -44,8 +44,7 @@ local sources = {
 
 return {
   {
-    "neovim-treesitter/nvim-treesitter",
-    dependencies = { "neovim-treesitter/treesitter-parser-registry" },
+    "nvim-treesitter/nvim-treesitter",
     lazy = false,
     build = ":TSUpdate",
     event = { "FileType", "BufEnter", "BufReadPost", "BufNewFile" },

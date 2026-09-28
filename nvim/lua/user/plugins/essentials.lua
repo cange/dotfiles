@@ -206,7 +206,7 @@ return {
     "cange/specto.nvim",
     lazy = false,
     event = { "BufReadPre", "BufNewFile" },
-    dependencies = "neovim-treesitter/nvim-treesitter",
+    dependencies = "nvim-treesitter/nvim-treesitter",
     ---@type specto.Config
     opts = {
       exclude = {
