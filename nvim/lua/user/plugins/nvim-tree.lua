@@ -9,7 +9,7 @@ return { -- File explorer
     "nvim-tree/nvim-web-devicons",
     "folke/snacks.nvim",
   },
-  ---@type nvim_tree.config
+  ---@type nvim_tree.cnfoig
   opts = {
     live_filter = {
       prefix = Icon.ui.Search .. "  ",
@@ -58,6 +58,7 @@ return { -- File explorer
     },
     view = {
       side = "right",
+      width = 36,
     },
   },
   config = function(_, opts)

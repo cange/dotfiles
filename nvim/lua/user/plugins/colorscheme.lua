@@ -29,7 +29,7 @@ local function blend(base_color, blend_color, factor)
 end
 
 local function update_highlights()
-  local pal, spec, debug = get_palette()
+  local pal, _, _ = get_palette()
   local highlights = {
     -- common
     Folded = { link = "Comment" }, -- reduces folding noise
@@ -94,7 +94,7 @@ local function update_highlights()
       TelescopeSelectionCaret = { fg = pal.fg1, bg = pal.sel0 },
 
       -- NvimTree
-      NvimTreeNormal = { bg = pal.bg1 },
+      NvimTreeNormal = { bg = pal.bg0 },
       NvimTreeFolderArrowClosed = { fg = pal.fg3 },
       NvimTreeFolderArrowOpen = { fg = pal.fg3 },
       NvimTreeGitRenamed = { fg = pal.magenta.base },

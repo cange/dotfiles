@@ -3,7 +3,7 @@ local options = {
   timeoutlen = 300, -- max delay until execute command of a key sequence
   list = true, -- show hidden characters
   updatetime = 50, -- faster completion (4000ms default), delays and poor user experience
-  conceallevel = 2, -- hides quotes e.g. JSON "foo" -> foo
+  conceallevel = 0, -- hides quotes e.g. JSON "foo" -> foo
   fixeol = true, -- ensure final newline on save
 
   -- UI
