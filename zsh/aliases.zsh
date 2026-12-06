@@ -9,20 +9,10 @@ alias ld='lazydocker'
 alias oc='opencode'
 # Programms ---
 
-#--- opencode switchers
-# OpenCode work/personal separation
-function opencode_select() {
-  items=("default" "local-models" "opencode-zen")
-  config=$(printf "%s\n" "${items[@]}" | fzf --prompt="Select opencode config " --height=~50% --layout=reverse --border --exit-0)
-  if [[ $config == "default" ]]; then
-    rm -rf ~/.config/opencode/oh-my-openagent.json && opencode
-  else
-    ln -sf "${DOTFILES}opencode/${config}.json" ~/.config/opencode/oh-my-openagent.json && opencode
-  fi
-}
-alias oc='opencode_select'
-# opencode switchers ---
-#
+# --- homebrew
+alias brew-certs-fix='sudo /opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin/ruby --disable=gems,rubyopt /opt/homebrew/Library/Homebrew/utils/emudhra_certificates.rb'
+alias brew-certs-restore='sudo cp -p /etc/ssl/cert.pem.bak /etc/ssl/cert.pem'
+# homebrew ---
 
 # --- network
 # List all listening network ports for current user
