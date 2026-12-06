@@ -48,6 +48,10 @@ fi
 # --- Local binaries (cursor-agent, etc.)
 _add_to_path "$HOME/.local/bin"
 
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
+# End of Docker CLI completions
+
 # Function to check if zsh completion cache needs regeneration
 # Compares modification times using stat instead of slow find operation
 _needs_completion_rebuild() {
