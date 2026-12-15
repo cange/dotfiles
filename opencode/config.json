@@ -95,17 +95,11 @@
     }
   },
   "agents": {
-    "Developer Tooling Engineer": {
-      "model": "opencode/gemini-3.8-flash"
-    },
-    "Technical Writer": {
-      "model": "opencode/gemini-3.8-flash"
-    },
     "build": {
       "model": "opencode/gemini-3.8-flash"
     },
     "plan": {
-      "model": "opencode/gemini-3.8-flash"
+      "model": "opencode/claude-sonnet-5-5#high"
     }
   }
 }
