@@ -38,3 +38,9 @@ assignment per line.
 #### Secrets
 
 User details such as tokens are stored in `$HOME/config/secrets/` individually.
+
+#### AI & Agent Tooling
+
+All tool-agnostic AI agent guidelines, subagents, and skills are consolidated in [`ai/`](ai/).
+Harness-specific settings (models, providers, TUI) reside in their respective tool folders (e.g. [`opencode/`](opencode/)).
+Symlinks to `~/.agents/` and `~/.config/opencode/` are managed via `ai/links.prop`.

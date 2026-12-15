@@ -1,0 +1,5 @@
+$DOTFILES/ai/AGENTS.md=$HOME/.config/opencode/AGENTS.md
+$DOTFILES/ai/agents=$HOME/.config/opencode/agents
+$DOTFILES/ai/skills/skill-creator=$HOME/.agents/skills/skill-creator
+$DOTFILES/ai/skills/handoff=$HOME/.agents/skills/handoff
+$DOTFILES/ai/skills/developer-tooling=$HOME/.agents/skills/developer-tooling
