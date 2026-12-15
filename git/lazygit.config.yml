@@ -4,11 +4,12 @@ gui:
   nerdFontsVersion: "3"
   spinner:
     frames: ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
-  branchColorPatterns:
-    "^feat/": "blue"
-    "^fix/": "yellow"
-    "^refactor/": "magenta"
-    '^\w+-\d+': "green" # '<any-text>-<some-number>' like foo-123
+  theme:
+    branchColorPatterns:
+      "^feat/": "blue"
+      "^fix/": "yellow"
+      "^refactor/": "magenta"
+      '^\w+-\d+': "green" # '<any-text>-<some-number>' like foo-123
 os:
   editPreset: "nvim-remote"
 git:

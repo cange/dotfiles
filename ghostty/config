@@ -1,9 +1,8 @@
 theme = light:Atom One Light,dark:Terafox
 
-background-blur-radius = 40
-background-opacity = 0.84
+background-blur-radius = 60
+background-opacity = 0.9
 
-window-colorspace = display-p3
 window-padding-x = 4
 window-padding-y = 4,2
 window-padding-balance = true
@@ -56,3 +55,4 @@ keybind = super+bracket_left=goto_split:previous
 keybind = super+bracket_right=goto_split:next
 
 quick-terminal-position = right
+quick-terminal-size = 50%

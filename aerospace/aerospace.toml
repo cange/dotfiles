@@ -64,7 +64,7 @@ on-window-detected = [
     run = ['layout floating', 'move-node-to-workspace 0']
   },
   {
-    if = 'test %{app-bundle-id} = com.mitchellh.ghostty',
+    if = 'test %{app-bundle-id} = com.mitchellh.ghostty || test %{app-bundle-id} = com.superlogical.rex',
     run = ['layout tiling', 'move-node-to-workspace 1'],
   },
   { if = 'test %{app-bundle-id} = com.google.Chrome || test %{app-bundle-id} = org.mozilla.firefoxdeveloperedition',
