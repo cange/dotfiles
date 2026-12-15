@@ -133,6 +133,28 @@ function find_symlinks() {
   done
 }
 
+# --- voices (Piper TTS for the opencode-voice plugin) ---
+local voice_project="${HOME}/workspace/projects/opencode-voice"
+
+function execute_voices() {
+  local script="install.sh"
+  [[ $is_uninstall -eq 1 ]] && script="uninstall.sh"
+
+  if [[ ! -x "${voice_project}/scripts/${script}" ]]; then
+    _warn "opencode-voice not found at $(_chalk "cyan" "$voice_project"), skipping voices"
+    echo ""
+    return 0
+  fi
+
+  if [[ $is_uninstall -eq 1 ]]; then
+    _info "Remove Piper TTS and voices"
+  else
+    _info "Install Piper TTS and voices"
+  fi
+  "${voice_project}/scripts/${script}" || errors+=("$(_chalk "bold" "voices:") ${voice_project}/scripts/${script} failed")
+  echo ""
+}
+
 function log_summary() {
   _info "A total of $(_chalk "bold" "${#logs[@]}") symlinks have been updated."
   if [[ $is_verbose -eq 1 ]]; then
@@ -169,6 +191,7 @@ function perform_install() {
   local all_selected=1
   local brew_selected=0
   local link_selected=0
+  local voices_selected=0
 
   while (($# > 0)); do
     case "$1" in
@@ -182,13 +205,18 @@ function perform_install() {
       all_selected=0
       shift
       ;;
+    voices)
+      voices_selected=1
+      all_selected=0
+      shift
+      ;;
     --verbose|-v)
       is_verbose=1
       shift
       ;;
     *)
       all_selected=0
-      info "Unknown option: $(_chalk "yellow" $1)"
+      _warn "Unknown option: $(_chalk "yellow" $1)"
       echo ""
       help
       exit 1
@@ -196,8 +224,14 @@ function perform_install() {
     esac
   done
 
+  local run_voices=0
+  [[ $voices_selected -eq 1 ]] || [[ $all_selected -eq 1 ]] && run_voices=1
+
+  # Piper is removed with uv, so voices must be uninstalled before Homebrew removes uv.
+  [[ $is_uninstall -eq 1 ]] && [[ $run_voices -eq 1 ]] && execute_voices
   [[ $brew_selected -eq 1 ]] || [[ $all_selected -eq 1 ]] && find_brewfiles
   [[ $link_selected -eq 1 ]] || [[ $all_selected -eq 1 ]] && find_symlinks
+  [[ $is_uninstall -eq 0 ]] && [[ $run_voices -eq 1 ]] && execute_voices
   summary_report
 }
 
@@ -209,9 +243,11 @@ function help() {
   if [[ $is_uninstall -eq 1 ]]; then
     echo "  brew            Uninstall packages via Homebrew"
     echo "  link            Remove file symlinks"
+    echo "  voices          Remove Piper TTS and voice models (opencode-voice)"
   else
     echo "  brew            Install package dependencies via Homebrew"
     echo "  link            Create file symlinks"
+    echo "  voices          Install Piper TTS and voice models (opencode-voice)"
   fi
   echo ""
   echo "$(_chalk "bold" "Options:")"

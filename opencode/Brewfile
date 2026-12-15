@@ -2,3 +2,5 @@
 brew "anomalyco/tap/opencode"
 # Discover, download, and run local LLMs
 cask "lm-studio"
+# Python package manager, installs Piper TTS for opencode-voice
+brew "uv"

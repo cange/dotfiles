@@ -53,6 +53,25 @@
     }
   },
   "model": "opencode/gemini-3.8-flash",
+  "plugins": [
+    {
+      "package": "{env:HOME}/workspace/projects/opencode-voice",
+      "options": {
+        "voice": "en",
+        "voices": {
+          "de": "de_DE-thorsten-medium",
+          "en": "en_US-libritts_r-medium"
+        },
+        "speakers": {
+          "en": 32
+        },
+        "lengthScale": {
+          "en": 1.3
+          "mei": 0.8,
+        }
+      }
+    }
+  ],
   "provider": {
     "lmstudio": {
       "name": "LM Studio",
