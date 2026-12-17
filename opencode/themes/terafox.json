@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Terafox",
+  "id": "terafox",
+  "light": {
+    "palette": {
+      "neutral": "#f6f2ee",
+      "ink": "#3d2b5a",
+      "primary": "#2848a9",
+      "accent": "#6e33ce",
+      "success": "#396847",
+      "warning": "#ac5402",
+      "error": "#a5222f",
+      "info": "#287980",
+      "diffAdd": "#396847",
+      "diffDelete": "#a5222f"
+    },
+    "overrides": {
+      "syntax-comment": "#837a72",
+      "syntax-keyword": "#6e33ce",
+      "syntax-string": "#396847",
+      "syntax-primitive": "#955f61",
+      "syntax-constant": "#955f61"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#152528",
+      "ink": "#e6eaea",
+      "primary": "#5a93aa",
+      "accent": "#ff8349",
+      "success": "#7aa4a1",
+      "warning": "#fda47f",
+      "error": "#e85c51",
+      "info": "#a1cdd8",
+      "diffAdd": "#7aa4a1",
+      "diffDelete": "#e85c51"
+    },
+    "overrides": {
+      "syntax-comment": "#6d7f8b",
+      "syntax-keyword": "#ad5c7c",
+      "syntax-string": "#7aa4a1",
+      "syntax-primitive": "#ff9664",
+      "syntax-constant": "#ff9664"
+    }
+  }
+}
