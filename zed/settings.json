@@ -7,10 +7,19 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "code_lens": "on",
+  "auto_update_extensions": {
+    "nvim-nightfox": false
+  },
   "project_panel": {
+    "hide_gitignore": true,
+    "hide_root": true,
+    "hide_hidden": true,
+    "folder_indicator": "chevron",
     "dock": "right",
   },
   "outline_panel": {
+    "multi_buffer_hide_symbols": false,
     "dock": "right",
   },
   "terminal": {
@@ -89,9 +98,9 @@
       },
     ],
     "default_model": {
-      "provider": "lmstudio",
-      "model": "gemma-4-26b-a4b-qat",
-      "enable_thinking": false,
+      "provider": "opencode",
+      "model": "go/iceman-contributor-free",
+      "enable_thinking": true,
     },
 
   },
@@ -101,7 +110,7 @@
     },
   },
   "edit_predictions": {
-    "provider": "zed",
+    "provider": "open_ai_compatible_api",
     "open_ai_compatible_api": {
       "prompt_format": "code_gemma",
       "max_output_tokens": 164,
@@ -116,6 +125,9 @@
     "use_smartcase_find": true,
   },
   "git": {
+    "blame": {
+      "date_style": "relative"
+    },
     "inline_blame": {
       "enabled": true,
       "location": "status_bar",
