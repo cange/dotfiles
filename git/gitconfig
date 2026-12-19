@@ -76,3 +76,9 @@
 [rerere]
 	autoupdate = true ; Automatically stage files resolved by rerere
 	enabled = true ; remember last conflict resolution
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential

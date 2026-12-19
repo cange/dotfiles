@@ -56,10 +56,6 @@ return { -- File explorer
         info = Icon.diagnostics.Info,
       },
     },
-    view = {
-      side = "right",
-      width = 36,
-    },
   },
   config = function(_, opts)
     require("nvim-tree").setup(opts)

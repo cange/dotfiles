@@ -45,7 +45,7 @@ if [[ -d "/opt/homebrew" ]]; then
 fi
 # Homebrew Setup ---
 
-# --- Local binaries (cursor-agent, etc.)
+# --- Local binaries (cursor-agent, voicestudio, etc.)
 _add_to_path "$HOME/.local/bin"
 
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
