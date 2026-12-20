@@ -26,12 +26,12 @@ AI-related configs are kept decoupled from individual harness implementations (O
 
 ## Harness Specifics (`dotfiles/opencode/`)
 
-Harness-specific settings (like model mappings, provider endpoints, and TUI behavior) live separately in `dotfiles/opencode/config.json`.
+Harness-specific settings (like model mappings, provider endpoints, and TUI behavior) live separately in `dotfiles/opencode/config.jsonc`.
 
 ### Voice output (`opencode-voice`)
 
 OpenCode reads its replies aloud through the `opencode-voice` plugin, a separate project in `~/workspace/projects/opencode-voice`. It uses Piper TTS locally (English voice "en" by default, German "de" as alternative).
 
-- `config.json` loads the plugin via `plugins` and sets the voices.
+- `config.jsonc` loads the plugin via `plugins` and sets the voices.
 - `./scripts/install.sh voices` installs Piper (via `uv` from `opencode/Brewfile`) and downloads the voices; `./scripts/uninstall.sh voices` removes both. Both delegate to the scripts in the plugin project.
 - In OpenCode: `/speak` toggles output, `/speak de|en` switches the voice, `/speak stop` stops the current reply.

@@ -1,2 +1,2 @@
-$DOTFILES/opencode/config.json=$HOME/.config/opencode/opencode.json
+$DOTFILES/opencode/config.jsonc=$HOME/.config/opencode/opencode.jsonc
 $DOTFILES/opencode/themes/terafox.json=$HOME/.config/opencode/themes/terafox.json
