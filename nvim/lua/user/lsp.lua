@@ -19,7 +19,7 @@ local function restart_all_clients()
   end
 end
 
-function M.set_keymaps()
+function M.set_keymaps(bufnr)
   -- stylua: ignore start
   local keymaps = {
     { "<Leader>e4", "<cmd>LspInfo<CR>",                desc = "LSP info"  },
@@ -82,6 +82,7 @@ autocmd("LspAttach", {
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     if not client then return end
+    M.set_keymaps(args.buf)
     -- vim.print("[LSP] attached", { id = args.data.client_id, vim.tbl_keys(client.capabilities.textDocument) })
 
     if client:supports_method("textDocument/implementation") then

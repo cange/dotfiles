@@ -107,7 +107,16 @@ return {
         vue_ls = {},
 
         -- misc
-        eslint = {},
+        oxlint = { -- eslint replacement
+          on_attach = function(client, bufnr)
+            local base_on_attach = vim.lsp.config.oxlint and vim.lsp.config.oxlint.on_attach
+            if base_on_attach then base_on_attach(client, bufnr) end
+            vim.api.nvim_create_autocmd("BufWritePre", {
+              buffer = bufnr,
+              command = "LspOxlintFixAll",
+            })
+          end,
+        },
         html = {},
         markdown_oxide = {},
         jsonls = {
@@ -141,7 +150,6 @@ return {
       capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
 
       for server, cfg in pairs(servers) do
-        cfg.on_attach = require("user.lsp").set_keymaps
         cfg.capabilities = vim.tbl_deep_extend("force", {}, capabilities, cfg.capabilities or {})
         vim.lsp.config(server, cfg)
         vim.lsp.enable(server)
@@ -175,15 +183,15 @@ return {
     config = function(_, opts)
       require("mason").setup(opts)
       local linter = {
-        "eslint_d",
         "jsonlint",
         "markdown_oxide",
+        "markdownlint",
         "markuplint",
         "stylelint",
         "yamllint",
       }
       local formatter = {
-        "prettier",
+        "oxfmt", -- prettier replacement
         "shfmt",
         "stylua",
         "html",

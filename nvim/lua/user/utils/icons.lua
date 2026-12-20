@@ -73,6 +73,7 @@ end
 
 function M.get_service_icons()
   redefine_icons() -- ensure all icons are set
+  local oxc_icon = "󰆚 " -- nf-md-cow
 
   return {
     angularls = "󰚲", -- nf-md-angular
@@ -87,6 +88,8 @@ function M.get_service_icons()
     markdown_oxide = " ", -- nf-cod-markdown
     markdownlint = grep_icon("md"),
     markuplint = grep_icon("html"),
+    oxfmt = oxc_icon .. "f",
+    oxlint = oxc_icon .. "l",
     prettier = grep_icon(".prettierrc"),
     prettierd = grep_icon(".prettierrc") .. " d",
     stylelint = grep_icon(".stylelint"),

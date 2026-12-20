@@ -21,7 +21,7 @@ local function toggle_format_on_save()
 end
 
 -- NOTE: formatter installation handled via mason
-local prettier_preset = { "prettier", stop_after_first = true }
+local oxfmt_preset = { "oxfmt", stop_after_first = true }
 return {
   "stevearc/conform.nvim",
   event = { "BufWritePre" },
@@ -30,28 +30,28 @@ return {
     formatters_by_ft = {
 
       bash = { "shfmt" },
-      css = prettier_preset,
+      css = oxfmt_preset,
       html = { "html" },
-      json = prettier_preset,
-      jsonc = prettier_preset,
+      json = oxfmt_preset,
+      jsonc = oxfmt_preset,
       lua = { "stylua" },
-      markdown = prettier_preset,
-      scss = prettier_preset,
+      markdown = oxfmt_preset,
+      scss = oxfmt_preset,
       shell = { "shfmt" },
       svg = { "html" },
       xml = { "html" },
-      yaml = prettier_preset,
+      yaml = oxfmt_preset,
       zsh = { "shfmt" },
       -- ruby/rails
       eruby = { "html" },
       ruby = { "rubocop" },
       -- js
-      javascript = prettier_preset,
-      javascriptreact = prettier_preset,
-      svelte = prettier_preset,
-      typescript = prettier_preset,
-      typescriptreact = prettier_preset,
-      vue = prettier_preset,
+      javascript = oxfmt_preset,
+      javascriptreact = oxfmt_preset,
+      svelte = oxfmt_preset,
+      typescript = oxfmt_preset,
+      typescriptreact = oxfmt_preset,
+      vue = oxfmt_preset,
       ["_"] = { "trim_whitespace" },
     },
   },
